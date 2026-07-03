@@ -1,4 +1,5 @@
 using DifferentialEquations
+using StochasticDiffEq
 using Distributions
 using FileIO, JLD2
 using StatsBase
