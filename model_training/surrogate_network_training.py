@@ -23,7 +23,7 @@ def safe_inverse_arctanh(x):
 model_name = os.getenv("MODEL_NAME", "exponential_ic_811")
 data_file = f'Data/cncr2_band2_{model_name}.json'
 
-print(f"Loading data from: {data_file}")
+print(f"Loading data from: {data_file}", flush=True)
 
 # Load the data from cncr2.json
 with open(data_file, 'r') as file:
@@ -67,13 +67,13 @@ for epoch in range(50000):
     optimizer.step()
 
     if epoch % 100 == 0:
-        print(f"Epoch {epoch}: Loss = {loss.item()}")
+        print(f"Epoch {epoch}: Loss = {loss.item()}", flush=True)
 
 # Save the trained network
 model_path = f"Models/net_full_cncr2_band2_{model_name}.pth"
 model_scripted = torch.jit.script(net)  # Export to TorchScript
 model_scripted.save(model_path)
-print(f"Model saved to {model_path}")
+print(f"Model saved to {model_path}", flush=True)
 
 # Plot the first 50 actual and predicted y values
 actual_y = y

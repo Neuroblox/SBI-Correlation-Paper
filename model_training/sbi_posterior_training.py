@@ -15,7 +15,7 @@ from sbi.analysis import pairplot
 model_name = os.getenv("MODEL_NAME", "exponential_ic_811")
 data_file = f'Data/cncr2_band2_{model_name}.json'
 
-print(f"Loading data from: {data_file}")
+print(f"Loading data from: {data_file}", flush=True)
 
 # Load the data from cncr2.json
 with open(data_file, 'r') as file:
@@ -35,14 +35,14 @@ theta = torch.tensor(theta, dtype=torch.float32)
 # Train the posterior using NPE
 inference = NPE()
 inference = inference.append_simulations(theta, x)
-print("Added to inference.")
+print("Added to inference.", flush=True)
 density_estimator = inference.train()
 posterior = inference.build_posterior(density_estimator)
 
 # Save the posterior
 posterior_path = f"Models/posterior_cncr2_band2_{model_name}.pt"
 torch.save(posterior, posterior_path)
-print(f"Posterior saved to {posterior_path}")
+print(f"Posterior saved to {posterior_path}", flush=True)
 
 # Load the posterior
 posterior = torch.load(posterior_path, weights_only=False)
@@ -52,16 +52,16 @@ posterior = torch.load(posterior_path, weights_only=False)
 true_correlation = [i[7] for i in output_data[0:500000]]
 true_correlation_array = np.array(true_correlation)
 closest_index = np.argmin(np.abs(true_correlation_array + 1))
-print("Index of the value closest to -1:", closest_index)
-print("Value at that index:", true_correlation_array[closest_index])
+print("Index of the value closest to -1:", closest_index, flush=True)
+print("Value at that index:", true_correlation_array[closest_index], flush=True)
 
 # Sample from the posterior
 index = closest_index
 posterior_samples = posterior.sample((100000,), x=x[index])
 means = torch.mean(posterior_samples, dim=0)
-print("Means of posterior_samples:", means)
-print("True Latent Variable:", theta[index])
-print("True Correlation:", true_correlation[index])
+print("Means of posterior_samples:", means, flush=True)
+print("True Latent Variable:", theta[index], flush=True)
+print("True Correlation:", true_correlation[index], flush=True)
 
 # Plot pairplot
 _ = pairplot(
@@ -74,7 +74,7 @@ _ = pairplot(
 model_path = "/home/simon/Code/Sbi_analysis/Models/net_full_cncr2.pth"
 model = torch.jit.load(model_path)
 model.eval()
-print("Model loaded successfully.")
+print("Model loaded successfully.", flush=True)
 '''
 
 '''
