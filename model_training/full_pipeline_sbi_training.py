@@ -1,14 +1,31 @@
 # Run in branesta environment
 # Simple pipeline runner - activates conda env and runs surrogate then SBI training
 
+import argparse
+import os
 import subprocess
 import sys
-import os
 
 print("Running SBI Training Pipeline...", flush=True)
 
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Run surrogate training followed by SBI posterior training."
+    )
+    parser.add_argument(
+        "model_name",
+        nargs="?",
+        default="exponential_ic_700",
+        help="Model name suffix used for training inputs and outputs.",
+    )
+    return parser.parse_args()
+
+
+ARGS = parse_args()
+
 # Define the model name once here for both phase scripts.
-MODEL_NAME = "exponential_ic_700"
+MODEL_NAME = ARGS.model_name
 
 # Set up conda environment activation command
 def run_with_conda(script_name, env_name="branesta_probe", model_name=MODEL_NAME):

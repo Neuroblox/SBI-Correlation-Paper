@@ -36,11 +36,11 @@ The training scripts load:
 
 - `Data/cncr2_band2_<model_name>.json`
 
-where `<model_name>` is controlled by `MODEL_NAME` in `full_pipeline_sbi_training.py` (currently `exponential_ic_811`).
+where `<model_name>` is controlled by `MODEL_NAME` in `full_pipeline_sbi_training.py` (currently `exponential_ic_700`).
 
 So your generated file must be:
 
-- `Data/cncr2_band2_exponential_ic_811.json` (for current default)
+- `Data/cncr2_band2_exponential_ic_700.json` (for current default)
 
 If needed, update the bottom of `Noisy_coupled_cor_training.jl` so `process_and_save(...)` writes into `Data/` with the matching filename.
 
@@ -49,8 +49,16 @@ If needed, update the bottom of `Noisy_coupled_cor_training.jl` so `process_and_
 Run from project root:
 
 ```bash
-python model_training/full_pipeline_sbi_training.py
+python model_training/full_pipeline_sbi_training.py exponential_ic_1400
 ```
+
+To run the pipeline for a specific model, pass the model name as a positional argument:
+
+```bash
+python model_training/full_pipeline_sbi_training.py exponential_ic_700
+```
+
+If you omit the argument, the script uses the default `MODEL_NAME` defined in `full_pipeline_sbi_training.py`.
 
 What this does:
 - Runs phase 1 surrogate training.
@@ -59,12 +67,12 @@ What this does:
 
 ## Outputs
 
-With `MODEL_NAME = "exponential_ic_811"`, outputs are:
+With `MODEL_NAME = "exponential_ic_700"`, outputs are:
 
 - Surrogate model:
-  - `Models/net_full_cncr2_band2_exponential_ic_811.pth`
+  - `Models/net_full_cncr2_band2_exponential_ic_700.pth`
 - SBI posterior:
-  - `Models/posterior_cncr2_band2_exponential_ic_811.pt`
+  - `Models/posterior_cncr2_band2_exponential_ic_700.pt`
 
 The pipeline also prints these output paths and warns if expected files are missing.
 
