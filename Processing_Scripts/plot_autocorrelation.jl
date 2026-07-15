@@ -13,29 +13,15 @@ const SPEC_FILE = replace(FIGURE_FILE, ".png" => ".json")
 const RENDERER_FILE = joinpath(@__DIR__, "acf_plotting.py")
 const DT = 1.0
 const N_TIME = 700
+const DEFAULT_THETA_INDICES = [1, 2, 3, 4]
+const HIGHLIGHT_LAGS = [1, 5, 10]
 
-function write_plot_spec(path::AbstractString, lag_values, acf1, acf2)
+function write_plot_spec(path::AbstractString, panels)
     spec = Dict(
         "kind" => "autocorrelation",
         "output" => FIGURE_FILE,
         "show" => false,
-        "panels" => [
-            Dict(
-                "title" => "Autocorrelation of simulated bandpassed data",
-                "x" => collect(lag_values),
-                "xlim" => [minimum(lag_values), maximum(lag_values)],
-                "series" => [
-                    Dict(
-                        "y" => collect(acf1),
-                        "label" => "Series 1",
-                    ),
-                    Dict(
-                        "y" => collect(acf2),
-                        "label" => "Series 2",
-                    ),
-                ],
-            ),
-        ],
+        "panels" => panels,
     )
 
     open(path, "w") do io
@@ -47,6 +33,19 @@ function load_theta_row(path::AbstractString, sample_index::Int)
     data = JSON3.read(read(path, String))
     theta = data["theta"]
     return collect(theta[sample_index])
+end
+
+function parse_theta_indices(args)
+    if isempty(args)
+        return DEFAULT_THETA_INDICES
+    end
+
+    theta_indices = parse.(Int, args)
+    if length(theta_indices) != 4
+        error("Expected exactly 4 theta indices, got $(length(theta_indices)).")
+    end
+
+    return theta_indices
 end
 
 function simulate_bandpassed_series(theta::AbstractVector{<:Real}, dt::Real, n_time::Int)
@@ -69,18 +68,34 @@ function simulate_bandpassed_series(theta::AbstractVector{<:Real}, dt::Real, n_t
 end
 
 function main()
-    sample_index = length(ARGS) >= 1 ? parse(Int, ARGS[1]) : 1
-    theta = load_theta_row(DATA_FILE, sample_index)
-    tsn1, tsn2 = simulate_bandpassed_series(theta, DT, N_TIME)
     lag_values = collect(1:60)
-    acf1 = autocor(tsn1, lag_values)
-    acf2 = autocor(tsn2, lag_values)
+    theta_indices = parse_theta_indices(ARGS)
+
+    panels = Dict[]
+    for (series_index, theta_index) in enumerate(theta_indices)
+        theta = load_theta_row(DATA_FILE, theta_index)
+        tsn1, tsn2 = simulate_bandpassed_series(theta, DT, N_TIME)
+        acf_values = autocor(tsn1, lag_values)
+
+        push!(panels, Dict(
+            "title" => "Simulation $(series_index) (theta $(theta_index)) autocorrelation",
+            "x" => collect(lag_values),
+            "xlim" => [minimum(lag_values), maximum(lag_values)],
+            "highlight_lags" => HIGHLIGHT_LAGS,
+            "series" => [Dict(
+                "y" => collect(acf_values),
+                "label" => "ACF",
+                "color" => "darkorange",
+                "scatter_color" => "red",
+            )],
+        ))
+    end
 
     mkpath(dirname(FIGURE_FILE))
-    write_plot_spec(SPEC_FILE, lag_values, acf1, acf2)
+    write_plot_spec(SPEC_FILE, panels)
     run(`python $(RENDERER_FILE) --spec $(SPEC_FILE)`)
 
-    println("Loaded theta row: ", sample_index)
+    println("Loaded theta rows: ", theta_indices)
     println("Saved plot spec to: ", SPEC_FILE)
     println("Saved autocorrelation plot to: ", FIGURE_FILE)
 end
