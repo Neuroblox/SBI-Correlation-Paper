@@ -1,0 +1,16 @@
+lag1      done
+short     done
+paper     done
+morelags  done
+lagcc     done
+all       done
+Summary-statistic ablation, T=730, 2000 held-out simulations (null pairs: 131)
+
+statistics                                                     n   RMSE [95% CI]          RMSE |rho|>=0.2  median SD  cover95  inconcl.  nulls called
+Pearson correlation                                            1   0.2285                 0.2581
+ACF lag 1; $r_{12}$                                            3   0.2013 [0.1885,0.2142]  0.2203           0.1746     96.5%    41.7%     1.5%
+ACF lags 1, 2, 3; $r_{12}$                                     7   0.2010 [0.1881,0.2137]  0.2213           0.1659     96.0%    42.4%     1.5%
+ACF lags 1, 5, 10; $r_{12}$ (manuscript)                       7   0.2017 [0.1889,0.2145]  0.2221           0.1784     96.2%    42.0%     1.5%
+ACF lags 1, 2, 3, 5, 10, 20; $r_{12}$                          13  0.2000 [0.1869,0.2130]  0.2191           0.1681     97.0%    42.6%     1.5%
+ACF lags 1, 5, 10; cross-corr. lags 0, $\pm$1, $\pm$5, $\pm$10 13  0.1984 [0.1857,0.2111]  0.2186           0.1861     96.8%    46.2%     0.8%
+ACF 6 lags; cross-corr. 7 lags                                 19  0.1974 [0.1846,0.2099]  0.2170           0.1706     97.0%    43.5%     0.8%

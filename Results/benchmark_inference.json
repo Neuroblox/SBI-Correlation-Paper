@@ -1,0 +1,17 @@
+{
+  "model": "scaling_730",
+  "machine": "i386",
+  "torch_threads": 2,
+  "ms_per_pair_1000_samples": {
+    "median": 38.65729202516377,
+    "p95": 47.88769179722295
+  },
+  "ms_per_pair_2000_samples": {
+    "median": 70.92493737582117,
+    "p95": 77.1552542457357
+  },
+  "ms_per_pair_10000_samples": {
+    "median": 307.8140419675037,
+    "p95": 328.61989400116727
+  }
+}

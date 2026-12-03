@@ -1,0 +1,32 @@
+Toy-model validation: model=scaling_730, test set=toy_test_730, n=10000
+
+1. Estimation error (mean ± SD across simulations; diff = |err|Pearson − |err|SBI, 95% bootstrap CI)
+all                n=10000 | |err| Pearson 0.1456±0.1766  SBI 0.1243±0.1525 | diff +0.0213 [+0.0197,+0.0229] dz=+0.26 Wilcoxon p=1.43e-128 | RMSE 0.2289->0.1967 (+14.0% [+13.2,+14.9]) | magnitude bias -0.1312->-0.0495
+|rho|<0.1          n= 1174 | |err| Pearson 0.0441±0.0443  SBI 0.0744±0.0773 | diff -0.0302 [-0.0329,-0.0277] dz=-0.67 Wilcoxon p=2.65e-95 | RMSE 0.0625->0.1073 (-71.7% [-76.5,-67.2]) | magnitude bias +0.0090->+0.0459
+0.1<=|rho|<0.2     n= 1149 | |err| Pearson 0.0607±0.0640  SBI 0.0892±0.0853 | diff -0.0285 [-0.0321,-0.0249] dz=-0.45 Wilcoxon p=1.49e-35 | RMSE 0.0882->0.1234 (-39.9% [-44.1,-35.8]) | magnitude bias -0.0331->+0.0284
+|rho|>=0.2         n= 7677 | |err| Pearson 0.1738±0.1904  SBI 0.1372±0.1660 | diff +0.0366 [+0.0348,+0.0384] dz=+0.44 Wilcoxon p=1.57e-275 | RMSE 0.2578->0.2153 (+16.5% [+15.6,+17.4]) | magnitude bias -0.1674->-0.0757
+|rho|>=0.5         n= 4406 | |err| Pearson 0.2208±0.2179  SBI 0.1573±0.1938 | diff +0.0635 [+0.0614,+0.0657] dz=+0.88 Wilcoxon p=0.00e+00 | RMSE 0.3102->0.2496 (+19.5% [+18.5,+20.7]) | magnitude bias -0.2181->-0.1275
+
+Slope of estimate vs truth (1 = no attenuation): Pearson 0.694±0.003, SBI posterior mean 0.832±0.003
+
+2. Null preservation (|rho_true| < 0.05, n=599)
+   Pearson        mean -0.0018  SD 0.0615  mean|r| 0.0463
+   SBI post. mean mean -0.0022  SD 0.1101  mean|r| 0.0783   (Levene p=1.25e-18)
+   'Significant' nulls: SBI 95% CI excludes 0 in 0.3% ; naive Fisher-z test (T=730 assumed independent) p<0.05 in 21.5%
+
+3. Correction vs noise level (|rho_true| >= 0.2, quintiles of the parameter-based noise index; low = noisy)
+   noise index 0.00-0.13: median r_Pearson/rho 0.253 -> median posterior mean/rho 0.465  (n=1536)
+   noise index 0.13-0.35: median r_Pearson/rho 0.577 -> median posterior mean/rho 0.808  (n=1535)
+   noise index 0.35-0.59: median r_Pearson/rho 0.805 -> median posterior mean/rho 0.974  (n=1535)
+   noise index 0.59-0.80: median r_Pearson/rho 0.913 -> median posterior mean/rho 1.058  (n=1535)
+   noise index 0.80-0.99: median r_Pearson/rho 0.977 -> median posterior mean/rho 1.093  (n=1536)
+   applied correction vs required correction: Spearman 0.288, slope 0.066±0.003
+
+4. Credible-interval calibration (central intervals)
+   nominal 50% -> empirical 64.8%
+   nominal 68% -> empirical 79.6%
+   nominal 90% -> empirical 93.4%
+   nominal 95% -> empirical 96.5%
+   posterior SD vs |posterior mean − truth|: Spearman 0.512 (p=0.0e+00)
+   mean posterior SD 0.1853; RMSE of posterior mean 0.1967
+Saved Results/toy_validation_scaling_730__toy_test_730.[txt|json|png|pdf]

@@ -1,0 +1,40 @@
+{
+  "n": 2000,
+  "fisher_z_decoder": {
+    "decoder_rmse_at_true_parameters": 0.0770386184235177,
+    "decoder_r2_at_true_parameters": 0.9789585523114867,
+    "rmse_posterior_mean": 0.20747363944863856,
+    "median_posterior_sd": 0.17113220691680908,
+    "coverage95": 0.9615,
+    "inconclusive": 0.4125,
+    "fraction_samples_outside_unit_interval": 0.0,
+    "fraction_pairs_with_samples_outside": 0.0
+  },
+  "direct_decoder": {
+    "decoder_rmse_at_true_parameters": 0.07781677601011205,
+    "decoder_r2_at_true_parameters": 0.9785313313629599,
+    "rmse_posterior_mean": 0.2072252617630966,
+    "median_posterior_sd": 0.17023968696594238,
+    "coverage95": 0.963,
+    "inconclusive": 0.4115,
+    "fraction_samples_outside_unit_interval": 0.000277,
+    "fraction_pairs_with_samples_outside": 0.231
+  },
+  "direct_decoder_clipped": {
+    "decoder_rmse_at_true_parameters": 0.07781677601011205,
+    "decoder_r2_at_true_parameters": 0.9785313313629599,
+    "rmse_posterior_mean": 0.20722453825854925,
+    "median_posterior_sd": 0.17023968696594238,
+    "coverage95": 0.963,
+    "inconclusive": 0.4115,
+    "fraction_samples_outside_unit_interval": 0.0,
+    "fraction_pairs_with_samples_outside": 0.0
+  },
+  "agreement": {
+    "posterior_mean_correlation": 0.9999902066862515,
+    "posterior_mean_mean_abs_difference": 0.002989003201946616,
+    "posterior_mean_max_abs_difference": 0.01904204487800598,
+    "posterior_sd_ratio_median_direct_over_z": 0.9967694282531738,
+    "inconclusive_same_decision": 0.994
+  }
+}

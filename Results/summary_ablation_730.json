@@ -1,0 +1,92 @@
+{
+  "pearson": {
+    "label": "Pearson correlation",
+    "n_stats": 1,
+    "rmse": 0.2284502064757192,
+    "rmse_strong": 0.2580944743283468
+  },
+  "lag1": {
+    "label": "ACF lag 1; $r_{12}$",
+    "n_stats": 3,
+    "rmse": 0.20133543866824544,
+    "rmse_ci95": [
+      0.18849785410874598,
+      0.2142323115452973
+    ],
+    "rmse_strong": 0.22034566052549834,
+    "sd_median": 0.17462760210037231,
+    "coverage95": 0.9645,
+    "inconclusive": 0.417,
+    "null_conclusive": 0.015267175572519083
+  },
+  "short": {
+    "label": "ACF lags 1, 2, 3; $r_{12}$",
+    "n_stats": 7,
+    "rmse": 0.2010102643924894,
+    "rmse_ci95": [
+      0.1880721618526075,
+      0.2136649512385094
+    ],
+    "rmse_strong": 0.22131325030338397,
+    "sd_median": 0.16586822271347046,
+    "coverage95": 0.9595,
+    "inconclusive": 0.424,
+    "null_conclusive": 0.015267175572519083
+  },
+  "paper": {
+    "label": "ACF lags 1, 5, 10; $r_{12}$ (manuscript)",
+    "n_stats": 7,
+    "rmse": 0.20174449341110526,
+    "rmse_ci95": [
+      0.1888559856288083,
+      0.21447758981139803
+    ],
+    "rmse_strong": 0.2220510549677289,
+    "sd_median": 0.17840087413787842,
+    "coverage95": 0.962,
+    "inconclusive": 0.42,
+    "null_conclusive": 0.015267175572519083
+  },
+  "morelags": {
+    "label": "ACF lags 1, 2, 3, 5, 10, 20; $r_{12}$",
+    "n_stats": 13,
+    "rmse": 0.19999330436011314,
+    "rmse_ci95": [
+      0.1868546078858269,
+      0.2129737385833608
+    ],
+    "rmse_strong": 0.2191231279484989,
+    "sd_median": 0.16811782121658325,
+    "coverage95": 0.97,
+    "inconclusive": 0.4265,
+    "null_conclusive": 0.015267175572519083
+  },
+  "lagcc": {
+    "label": "ACF lags 1, 5, 10; cross-corr. lags 0, $\\pm$1, $\\pm$5, $\\pm$10",
+    "n_stats": 13,
+    "rmse": 0.19843944152546125,
+    "rmse_ci95": [
+      0.18573241889019004,
+      0.2110769570912085
+    ],
+    "rmse_strong": 0.21862860063625222,
+    "sd_median": 0.1861010193824768,
+    "coverage95": 0.968,
+    "inconclusive": 0.4625,
+    "null_conclusive": 0.007633587786259542
+  },
+  "all": {
+    "label": "ACF 6 lags; cross-corr. 7 lags",
+    "n_stats": 19,
+    "rmse": 0.1973619894795314,
+    "rmse_ci95": [
+      0.1845656740199145,
+      0.20986804795309716
+    ],
+    "rmse_strong": 0.21697201906514743,
+    "sd_median": 0.17063075304031372,
+    "coverage95": 0.9705,
+    "inconclusive": 0.4345,
+    "null_conclusive": 0.007633587786259542
+  }
+}

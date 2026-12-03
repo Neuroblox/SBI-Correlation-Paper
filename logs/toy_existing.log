@@ -1,0 +1,42 @@
+  [exponential_ic] 0/5000
+  [exponential_ic] 500/5000
+  [exponential_ic] 1000/5000
+  [exponential_ic] 1500/5000
+  [exponential_ic] 2000/5000
+  [exponential_ic] 2500/5000
+  [exponential_ic] 3000/5000
+  [exponential_ic] 3500/5000
+  [exponential_ic] 4000/5000
+  [exponential_ic] 4500/5000
+Toy-model validation: model=exponential_ic, test set=exponential_ic, n=5000
+
+1. Estimation error (mean ± SD across simulations; diff = |err|Pearson − |err|SBI, 95% bootstrap CI)
+all                n= 5000 | |err| Pearson 0.1416±0.1758  SBI 0.1235±0.1534 | diff +0.0181 [+0.0156,+0.0206] dz=+0.20 Wilcoxon p=2.03e-39 | RMSE 0.2257->0.1969 (+12.8% [+11.3,+14.2]) | magnitude bias -0.1277->-0.0383
+|rho|<0.1          n=  611 | |err| Pearson 0.0433±0.0466  SBI 0.0788±0.0816 | diff -0.0355 [-0.0396,-0.0315] dz=-0.70 Wilcoxon p=2.32e-53 | RMSE 0.0636->0.1134 (-78.3% [-85.8,-71.2]) | magnitude bias +0.0076->+0.0512
+0.1<=|rho|<0.2     n=  577 | |err| Pearson 0.0552±0.0620  SBI 0.0932±0.0882 | diff -0.0379 [-0.0436,-0.0322] dz=-0.55 Wilcoxon p=6.85e-28 | RMSE 0.0830->0.1282 (-54.5% [-63.3,-46.8]) | magnitude bias -0.0292->+0.0439
+|rho|>=0.2         n= 3812 | |err| Pearson 0.1704±0.1900  SBI 0.1352±0.1674 | diff +0.0352 [+0.0323,+0.0381] dz=+0.39 Wilcoxon p=5.03e-110 | RMSE 0.2552->0.2152 (+15.7% [+14.2,+17.2]) | magnitude bias -0.1643->-0.0651
+|rho|>=0.5         n= 2169 | |err| Pearson 0.2163±0.2190  SBI 0.1543±0.1989 | diff +0.0620 [+0.0586,+0.0654] dz=+0.77 Wilcoxon p=1.12e-183 | RMSE 0.3078->0.2517 (+18.2% [+16.5,+20.1]) | magnitude bias -0.2123->-0.1158
+
+Slope of estimate vs truth (1 = no attenuation): Pearson 0.699±0.004, SBI posterior mean 0.847±0.005
+
+2. Null preservation (|rho_true| < 0.05, n=280)
+   Pearson        mean +0.0011  SD 0.0634  mean|r| 0.0474
+   SBI post. mean mean -0.0025  SD 0.1184  mean|r| 0.0848   (Levene p=4.12e-11)
+   'Significant' nulls: SBI 95% CI excludes 0 in 0.4% ; naive Fisher-z test (T=730 assumed independent) p<0.05 in 18.6%
+
+3. Correction vs noise level (|rho_true| >= 0.2, quintiles of observed attenuation r_Pearson/rho_true)
+   attenuation -0.50-0.43: median r_Pearson/rho 0.193 -> median posterior mean/rho 0.386  (n=763)
+   attenuation 0.43-0.73: median r_Pearson/rho 0.599 -> median posterior mean/rho 0.846  (n=762)
+   attenuation 0.73-0.88: median r_Pearson/rho 0.814 -> median posterior mean/rho 0.992  (n=762)
+   attenuation 0.88-0.96: median r_Pearson/rho 0.927 -> median posterior mean/rho 1.048  (n=762)
+   attenuation 0.96-1.31: median r_Pearson/rho 0.992 -> median posterior mean/rho 1.115  (n=763)
+   applied correction vs required correction: Spearman 0.268, slope 0.064±0.005
+
+4. Credible-interval calibration (central intervals)
+   nominal 50% -> empirical 64.5%
+   nominal 68% -> empirical 80.1%
+   nominal 90% -> empirical 93.5%
+   nominal 95% -> empirical 96.7%
+   posterior SD vs |posterior mean − truth|: Spearman 0.476 (p=8.3e-282)
+   mean posterior SD 0.1984; RMSE of posterior mean 0.1969
+Saved Results/toy_validation_exponential_ic__exponential_ic.[txt|json|png|pdf]
